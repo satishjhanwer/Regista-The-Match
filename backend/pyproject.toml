@@ -11,7 +11,7 @@ license = "MIT"
 authors = [{ name = "Satish Jhanwer" }]
 dependencies = [
     "pydantic>=2.7",
-    "opentelemetry-api>=1.30",
+    "opentelemetry-api>=1.45.2",
 ]
 
 [project.optional-dependencies]
@@ -20,14 +20,14 @@ agents = [
     "agent-framework-foundry>=1.15",
     "agent-framework-openai>=1.17",
     "azure-identity>=1.17",
-    "python-dotenv>=1.0",
+    "python-dotenv>=1.2.2",
 ]
 api = [
     "fastapi>=0.115",
     "mcp>=2.3",
     "uvicorn[standard]>=0.30",
     "httpx>=0.27",
-    "python-dotenv>=1.0",
+    "python-dotenv>=1.2.2",
 ]
 local = [
     "agent-framework-foundry-local>=1.0.0b261015",
@@ -37,7 +37,7 @@ tracing = [
     "opentelemetry-exporter-otlp-proto-grpc>=1.30",
 ]
 dev = [
-    "pytest>=8.0",
+    "pytest>=9.0.3",
     "ruff>=0.6",
     "opentelemetry-sdk>=1.30",
 ]
