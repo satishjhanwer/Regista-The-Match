@@ -29,6 +29,8 @@ export interface Marker {
 /** Everything the live view knows, built only from stream messages and history backfills. */
 export interface LiveState {
   connected: boolean;
+  /** The static demo's bundle could not be loaded, so no match will ever arrive. */
+  failed: boolean;
   meta: MatchMeta | null;
   profile: FanProfile | null;
   clock: StreamClock | null;
@@ -50,6 +52,7 @@ export const MAX_EVENTS = 60;
 /** State before the socket says hello. */
 export const initialLive: LiveState = {
   connected: false,
+  failed: false,
   meta: null,
   profile: null,
   clock: null,
@@ -73,6 +76,7 @@ export function matchMinute(period: number, t: number): number {
 export type LiveAction =
   | StreamMessage
   | { type: "connected"; value: boolean }
+  | { type: "failed" }
   | { type: "history"; momentum: MomentumPoint[]; insights: Insight[] };
 
 function markerKey(m: Marker): string {
@@ -109,6 +113,8 @@ export function reduce(s: LiveState, m: LiveAction): LiveState {
   switch (m.type) {
     case "connected":
       return { ...s, connected: m.value };
+    case "failed":
+      return { ...s, failed: true };
     case "history": {
       if (m.momentum.length === 0) return s; // nothing played yet: keep live samples
       const momentum = m.momentum.map((p, i) => ({ minute: p.minute, index: p.index, gap: i === 0 }));

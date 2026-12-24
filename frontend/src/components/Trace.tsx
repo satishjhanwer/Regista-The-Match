@@ -20,7 +20,7 @@ export function Feed({ items, selected, onSelect }: { items: OverlayMessage[]; s
           const { insight, rendered } = m.payload;
           return (
             <li key={insight.insight_id}>
-              <button className={selected === insight.insight_id ? "on" : ""} onClick={() => onSelect(m)}>
+              <button className={selected === insight.insight_id ? "on" : ""} aria-pressed={selected === insight.insight_id} onClick={() => onSelect(m)}>
                 <span className="f-clock">{insight.clock.display}</span>
                 <span className={`f-kind kind-${insight.kind}`}>{KIND_LABEL[insight.kind]}</span>
                 <span className={`f-head lang-${rendered.language}`}>{rendered.headline}</span>

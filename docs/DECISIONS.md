@@ -400,9 +400,12 @@ link, not "clone, install, run two servers".
 - **One bug only the port could have.** The browser hub sends synchronously, so a backward seek's `reset` and `tick`
   reached the hook before React re-rendered and the ribbon never backfilled. The hook now judges history needs on a
   mirror run through the same reducer.
-- **Deploy.** `.github/workflows/pages.yml` builds the bundle and the static frontend with the repository's base path
-  and deploys from `main` or by hand. Nothing deploys before the branch is merged and Pages is switched to GitHub
-  Actions.
+- **Deploy.** `.github/workflows/pages.yml` runs CI on every push to `main` (or by hand) and, only if it passes, builds
+  the bundle and the static frontend and deploys them. The demo has its own domain, <https://regista.satishjhanwer.dev/>,
+  so it is built for the root path; the old `github.io/Regista-The-Match/` address redirects there. Removing the custom
+  domain means setting `VITE_BASE=/Regista-The-Match/` again, or the page loads blank.
+- **Pinned in CI.** `backend/constraints.txt` fixes every Python version CI and the deploy install, so a new release of
+  a dependency cannot break a deploy. `pyproject.toml` keeps its open ranges.
 
 ## D35. Numbers keep their units, and clocks are read whole
 

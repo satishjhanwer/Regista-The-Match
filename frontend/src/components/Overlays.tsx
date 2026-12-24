@@ -175,7 +175,9 @@ export function OverlayLayer({
     <div className="overlay-layer">
       {onAir.top_bar && <TopBar key={onAir.top_bar.key} item={onAir.top_bar} {...p} />}
       {onAir.side_panel && <SidePanel key={onAir.side_panel.key} item={onAir.side_panel} {...p} />}
-      {onAir.player_tag && <PlayerTag key={onAir.player_tag.key} item={onAir.player_tag} events={events} {...p} />}
+      <div className="tag-layer">
+        {onAir.player_tag && <PlayerTag key={onAir.player_tag.key} item={onAir.player_tag} events={events} {...p} />}
+      </div>
       {onAir.lower_third && <LowerThird key={onAir.lower_third.key} item={onAir.lower_third} {...p} />}
       {onAir.ticker && <Ticker key={onAir.ticker.key} item={onAir.ticker} {...p} />}
     </div>

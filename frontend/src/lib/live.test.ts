@@ -20,6 +20,10 @@ describe("live reducer", () => {
     expect(matchMinute(2, 60)).toBe(46);
   });
 
+  it("reports a failed load until a match arrives", () => {
+    expect(reduce(initialLive, { type: "failed" })).toMatchObject({ failed: true, meta: null });
+  });
+
   it("samples momentum and marks a gap after a seek", () => {
     let s = reduce(initialLive, tickAt(1, 600));
     s = reduce(s, tickAt(1, 606));

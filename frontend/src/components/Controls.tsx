@@ -15,12 +15,17 @@ export function Transport({ playing, speed, minute }: { playing: boolean; speed:
   const [drag, setDrag] = useState<number | null>(null);
   const send = (action: "play" | "pause" | "speed" | "seek" | "restart", extra: { value?: number; minute?: number } = {}) =>
     api.control({ action, value: extra.value ?? null, minute: extra.minute ?? null }).catch((e) => console.error(e));
+  // Keys, touch cancellation and leaving the slider must also end a drag, or it stays detached from the match clock.
+  const commit = () => {
+    if (drag !== null) send("seek", { minute: drag });
+    setDrag(null);
+  };
   return (
     <div className="transport">
       <button className="tp-play" onClick={() => send(playing ? "pause" : "play")} aria-label={playing ? "Pause" : "Play"}>
         {playing ? "❚❚" : "►"}
       </button>
-      <button onClick={() => send("restart")} title="Restart">
+      <button onClick={() => send("restart")} title="Restart" aria-label="Restart">
         ↺
       </button>
       <input
@@ -30,16 +35,16 @@ export function Transport({ playing, speed, minute }: { playing: boolean; speed:
         step={0.5}
         value={drag ?? Math.min(90, minute)}
         onChange={(e) => setDrag(Number(e.target.value))}
-        onPointerUp={() => {
-          if (drag !== null) send("seek", { minute: drag });
-          setDrag(null);
-        }}
+        onPointerUp={commit}
+        onPointerCancel={commit}
+        onKeyUp={commit}
+        onBlur={commit}
         aria-label="Seek match minute"
       />
       <span className="tp-minute">{Math.floor(drag ?? minute)}′</span>
       <div className="tp-speed" role="group" aria-label="Replay speed">
         {SPEEDS.map((s) => (
-          <button key={s} className={s === speed ? "on" : ""} onClick={() => send("speed", { value: s })}>
+          <button key={s} className={s === speed ? "on" : ""} aria-pressed={s === speed} onClick={() => send("speed", { value: s })}>
             {s}×
           </button>
         ))}
@@ -74,6 +79,7 @@ export function FanPanel({ meta, presets, params, onChange }: { meta: MatchMeta;
           <button
             key={p.profile_id}
             className={params.profile === p.profile_id ? "on" : ""}
+            aria-pressed={params.profile === p.profile_id}
             onClick={() =>
               onChange({
                 profile: p.profile_id,
@@ -89,26 +95,32 @@ export function FanPanel({ meta, presets, params, onChange }: { meta: MatchMeta;
           </button>
         ))}
       </div>
-      <label>Viewing mode</label>
-      <div className="seg">
+      <span className="field-label" id="fan-mode">
+        Viewing mode
+      </span>
+      <div className="seg" role="group" aria-labelledby="fan-mode">
         {MODES.map((m) => (
-          <button key={m.id} className={params.mode === m.id ? "on" : ""} onClick={() => set({ mode: m.id })} title={m.hint}>
+          <button key={m.id} className={params.mode === m.id ? "on" : ""} aria-pressed={params.mode === m.id} onClick={() => set({ mode: m.id })} title={m.hint}>
             {m.label}
           </button>
         ))}
       </div>
-      <label>Language</label>
-      <div className="seg">
+      <span className="field-label" id="fan-language">
+        Language
+      </span>
+      <div className="seg" role="group" aria-labelledby="fan-language">
         {LANGS.map((l) => (
-          <button key={l.code} className={params.lang === l.code ? "on" : ""} onClick={() => set({ lang: l.code })}>
+          <button key={l.code} className={params.lang === l.code ? "on" : ""} aria-pressed={params.lang === l.code} onClick={() => set({ lang: l.code })}>
             {l.label}
           </button>
         ))}
       </div>
-      <label>Favourite club</label>
-      <div className="seg">
+      <span className="field-label" id="fan-club">
+        Favourite club
+      </span>
+      <div className="seg" role="group" aria-labelledby="fan-club">
         {[{ id: "", name: "Neutral" }, { id: meta.home.team_id, name: meta.home.name }, { id: meta.away.team_id, name: meta.away.name }].map((t) => (
-          <button key={t.id} className={(params.team ?? "") === t.id ? "on" : ""} onClick={() => set({ team: t.id })}>
+          <button key={t.id} className={(params.team ?? "") === t.id ? "on" : ""} aria-pressed={(params.team ?? "") === t.id} onClick={() => set({ team: t.id })}>
             {t.name}
           </button>
         ))}

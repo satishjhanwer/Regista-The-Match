@@ -10,6 +10,8 @@ screen is checked against computed match data before it airs.
 > Entry for *Inside the Game: Developer Hackathon* (Microsoft x Premier League). All clubs, players, venues and match
 > data in this repository are fictional and synthetic.
 
+**Live demo:** <https://regista.satishjhanwer.dev/> (precomputed replay, runs in the browser).
+
 **Demo video (1:44):** [regista-demo.mp4](regista-demo.mp4). It is a narrated recording of the live app replaying the
 Foundry Local run.
 
@@ -143,11 +145,11 @@ one. Model drafts come from the recorded Foundry Local run, templates elsewhere.
 
 ```bash
 cd backend && python scripts/export_static.py          # -> frontend/public/demo/bundle.json (about 6 MB, 0.5 MB gzipped)
-cd frontend && VITE_STATIC=1 npm run build              # add VITE_BASE=/Regista-The-Match/ for a project Pages site
+cd frontend && VITE_STATIC=1 npm run build              # add VITE_BASE=/<path>/ to host it under a sub-path
 ```
 
-`.github/workflows/pages.yml` builds and deploys it from `main` once Settings > Pages > Source is set to GitHub
-Actions; the site is then at `https://<user>.github.io/Regista-The-Match/`. See [D34](docs/DECISIONS.md).
+`.github/workflows/pages.yml` runs CI on every push to `main` and, if it passes, builds and deploys the demo to
+<https://regista.satishjhanwer.dev/>. See [D34](docs/DECISIONS.md).
 
 ### Other entry points
 

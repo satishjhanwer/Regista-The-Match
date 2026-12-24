@@ -1,9 +1,9 @@
 name: ci
 
+# Pushes to main run this through pages.yml, which deploys only if it passes.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
 
 jobs:
   backend:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,agents,api]"
+      - run: pip install -c constraints.txt -e ".[dev,agents,api]"
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install -e backend
+      - run: pip install -c backend/constraints.txt -e backend
       - run: python backend/scripts/export_schemas.py
       - run: npm ci --prefix frontend && npm run contracts --prefix frontend
       - name: Fail if generated contracts are stale

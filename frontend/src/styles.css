@@ -147,6 +147,13 @@ input {
   color: var(--muted);
 }
 
+.boot button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
 /* ---------- layout ---------- */
 /* one page scroll: the stage is taller than most laptop screens, so a fixed-height shell gave the page and the side column a scrollbar each */
 .live {
@@ -310,7 +317,8 @@ input {
 }
 
 /* ---------- graphics ---------- */
-.overlay-layer {
+.overlay-layer,
+.tag-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -621,7 +629,8 @@ input {
 }
 
 /* ---------- fan panel ---------- */
-.fan-panel label {
+.fan-panel label,
+.field-label {
   display: block;
   font-size: 12px;
   color: var(--muted);
@@ -951,6 +960,50 @@ input {
   /* the scorebug takes the top of a narrow pitch */
   .venue {
     display: none;
+  }
+  /* a phone's pitch is too small to draw over: graphics stack below it, only the player tag stays on it */
+  .frame {
+    aspect-ratio: auto;
+    background: var(--panel);
+  }
+  .pitch {
+    position: relative;
+    display: block;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #0f3d26;
+  }
+  .tag-layer {
+    bottom: auto;
+    aspect-ratio: 16 / 9;
+  }
+  /* the minimum height keeps the page from jumping each time a graphic airs */
+  .overlay-layer {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 150px;
+    padding: 8px;
+  }
+  .lower-third,
+  .side-panel,
+  .top-bar,
+  .ticker {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .lt-stat {
+    flex: 0 0 30%;
+    min-width: 0;
+    padding: 0 0 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 .angle-tag {

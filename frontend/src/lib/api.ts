@@ -128,7 +128,10 @@ function useStaticStream(params: ProfileParams): LiveState {
         apply({ type: "connected", value: true });
         hub.connect(viewer);
       })
-      .catch(console.error);
+      .catch((e) => {
+        console.error(e);
+        if (!closed) apply({ type: "failed" });
+      });
     return () => {
       closed = true;
       if (viewer) staticHub().then((hub) => hub.disconnect(viewer!));

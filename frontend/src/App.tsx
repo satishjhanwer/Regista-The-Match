@@ -69,10 +69,10 @@ export default function App() {
           REGISTA <span>the match, explained and verified</span>
         </div>
         <nav className="tabs">
-          <button className={tab === "live" ? "on" : ""} onClick={() => setTab("live")}>
+          <button className={tab === "live" ? "on" : ""} aria-pressed={tab === "live"} onClick={() => setTab("live")}>
             Live
           </button>
-          <button className={tab === "compare" ? "on" : ""} onClick={() => setTab("compare")}>
+          <button className={tab === "compare" ? "on" : ""} aria-pressed={tab === "compare"} onClick={() => setTab("compare")}>
             Compare viewers
           </button>
         </nav>
@@ -86,7 +86,12 @@ export default function App() {
         )}
       </header>
 
-      {!live.meta ? (
+      {live.failed ? (
+        <div className="boot" role="alert">
+          <p>The match could not be loaded. Check your connection and try again.</p>
+          <button onClick={() => window.location.reload()}>Try again</button>
+        </div>
+      ) : !live.meta ? (
         <div className="boot">{STATIC ? "Loading the match…" : "Connecting to the Regista replay service…"}</div>
       ) : tab === "compare" ? (
         <CompareView meta={live.meta} />

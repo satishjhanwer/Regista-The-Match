@@ -78,8 +78,10 @@ python scripts/export_schemas.py
 npm install --prefix ../frontend && npm run contracts --prefix ../frontend
 ```
 
-CI (`.github/workflows/ci.yml`) runs ruff, pytest, and fails if generated schemas/TS types are stale. `pages.yml` deploys the
-static demo from `main` (needs Pages source = GitHub Actions).
+CI (`.github/workflows/ci.yml`) runs ruff, pytest, and fails if generated schemas/TS types are stale, on PRs and, through
+`pages.yml`, on pushes to `main`. `pages.yml` then deploys the static demo to https://regista.satishjhanwer.dev/. Both install the
+versions in `backend/constraints.txt`; after changing Python dependencies, regenerate it (in `backend/`):
+`uv pip compile pyproject.toml --extra dev --extra agents --extra api --universal --python-version 3.12 --no-header -o constraints.txt`
 
 ## Conventions and invariants (do not break)
 
