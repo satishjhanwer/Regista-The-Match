@@ -35,7 +35,6 @@ jobs:
         working-directory: frontend
         env:
           VITE_STATIC: "1"
-          VITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
